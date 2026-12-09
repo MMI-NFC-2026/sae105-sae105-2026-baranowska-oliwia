@@ -83,22 +83,13 @@ body {
   outline-offset: 3px;
 }
 
-.entete, .pied, .contenu {
+.contenu {
   max-inline-size: 45rem;
   margin-inline: auto;
   padding: 1.25rem;
 }
 
-.entete {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .75rem;
-  border-bottom: 1px solid var(--trait-grille);
-}
-
-.entete a, .pied a, .contenu a {
+.contenu a {
   color: var(--accent);
 }
 
@@ -112,25 +103,6 @@ body {
 
 .contenu section {
   margin-block: 2rem;
-}
-
-.pied {
-  border-top: 1px solid var(--trait-grille);
-}
-
-.menu ul {
-  margin-block: .5rem 0;
-  padding-inline-start: 1.25rem;
-}
-
-.menu summary, .menu a {
-  display: list-item;
-  min-block-size: 44px;
-  line-height: 44px;
-}
-
-.menu a {
-  display: inline-block;
 }
 
 a[aria-current="page"] {
@@ -300,4 +272,294 @@ dt {
 .temoignage-accueil figcaption {
   color: var(--surface-accent);
   font-weight: 700;
+}
+
+/* En-tête, menu et pied de page du kit Figma Les Grands Prés.
+   Aide ChatGPT (GPT-6) : « c'est pas comme sur figma, regard ». */
+
+@font-face {
+  font-family: "Chivo Mono Composants";
+  src: url("medias/polices/chivo-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans Composants";
+  src: url("medias/polices/public-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.entete {
+  background: #fafbfc;
+  border-bottom: 1px solid #d5dbe3;
+}
+
+.entete__interieur {
+  box-sizing: border-box;
+  min-block-size: 63px;
+  max-inline-size: 42.5rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.marque-site {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 44px;
+  color: inherit;
+  font: 600 1.1875rem/1.25 "Chivo Mono Composants", monospace;
+  text-decoration: none;
+}
+
+.marque-site img,
+.bouton-menu img,
+.pied__contact img {
+  flex: none;
+}
+
+.bouton-menu:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.entete :focus-visible,
+.menu-site :focus-visible,
+.pied :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+html:has(.menu-site[open]) {
+  overflow: hidden;
+}
+
+.menu-site {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0 0 2rem;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--surface);
+  background: var(--texte);
+}
+
+.menu-site[open] {
+  animation: apparition-menu 180ms ease-out;
+}
+
+@keyframes apparition-menu {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-site[open] {
+    animation: none;
+  }
+}
+
+.menu-site__navigation {
+  box-sizing: border-box;
+  max-inline-size: 42.5rem;
+  margin-inline: auto;
+  padding: 1.25rem .75rem 0 1.25rem;
+}
+
+.menu-site__navigation ul,
+.pied__navigation ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-site__navigation ul {
+  display: grid;
+  gap: .4375rem;
+}
+
+.menu-site__navigation a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: inherit;
+  font: 800 1.75rem/1.1 "Chivo Mono Composants", monospace;
+  letter-spacing: -.015em;
+  text-decoration: none;
+}
+
+.menu-site__navigation a[aria-current="page"],
+.pied__navigation a[aria-current="page"],
+.menu-site__navigation a:hover,
+.pied a:hover {
+  color: var(--surface-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.pied {
+  padding: 2rem 1.25rem 1.5rem;
+  color: var(--surface);
+  background: var(--texte);
+  font: 400 1rem/1.55 "Public Sans Composants", system-ui, sans-serif;
+}
+
+.pied__interieur {
+  display: grid;
+  gap: 1.25rem;
+  max-inline-size: 40rem;
+  margin-inline: auto;
+}
+
+.pied .marque-site {
+  justify-self: start;
+  min-block-size: 0;
+  font-size: 1.4375rem;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+
+.pied p {
+  margin: 0;
+}
+
+.pied__adresse {
+  display: grid;
+  gap: .25rem;
+  font-style: normal;
+}
+
+.pied__contact {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+}
+
+.pied__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  max-inline-size: 100%;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.pied__contact a,
+.pied__navigation a {
+  text-decoration: none;
+}
+
+.pied__navigation {
+  padding-block-start: 1rem;
+  border-top: 1px solid #f5ede3;
+}
+
+.pied__navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 37px;
+  color: inherit;
+}
+
+.pied__copyright {
+  color: var(--surface-accent);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+/* Aide ChatGPT (GPT-6) : « donne moi page par page a copier coller ».
+   Source graphique : Figma Les Grands Prés, kit 13. */
+.page-interieure > :is(main, .contenu) {
+  font: 400 1rem/1.55 "Public Sans Composants", system-ui, sans-serif;
+  background-image:
+    linear-gradient(to bottom, transparent, var(--surface)),
+    repeating-linear-gradient(to right, var(--trait-grille) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, var(--trait-grille) 0 1px, transparent 1px 24px);
+  background-repeat: no-repeat;
+  background-size: 100% 220px;
+}
+
+.page-interieure .contenu {
+  box-sizing: border-box;
+  max-inline-size: 42.5rem;
+  padding: 1rem 1.25rem 3rem;
+}
+
+.page-interieure .contenu h1,
+.page-interieure .contenu h2 {
+  font-family: "Chivo Mono Composants", monospace;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.page-interieure .contenu h1 {
+  margin: 1rem 0;
+  color: #312e81;
+  font-size: 2.0625rem;
+}
+
+.page-interieure .contenu h2 {
+  margin: 0 0 .875rem;
+  font-size: 1.75rem;
+}
+
+.page-interieure .introduction {
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+.page-interieure .contenu [aria-label="Fil d’Ariane"],
+.page-interieure figcaption {
+  color: var(--texte-secondaire);
+  font-size: .875rem;
+}
+
+.page-interieure .contenu img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.page-interieure .contenu button,
+.page-interieure .contenu a.accroche__lien {
+  box-sizing: border-box;
+  min-block-size: 48px;
+  padding: .75rem 1.25rem;
+  border: 0;
+  border-radius: .25rem;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+}
+
+.page-interieure .contenu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.page-interieure .contenu button:disabled {
+  background: #e2e8f0;
+  color: #475569;
 }

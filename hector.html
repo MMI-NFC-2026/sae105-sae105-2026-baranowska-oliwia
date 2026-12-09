@@ -5,21 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hector — Les Grands Prés</title>
   <link rel="stylesheet" href="style.css">
+  <script src="src/js/menu-site.js" defer></script>
 </head>
 <body>
+  <!-- En-tête et menu : maquette Figma Les Grands Prés, kit 13.
+       Icônes Lucide fournies dans Figma : licence ISC. -->
   <header class="entete">
-    <a href="index.html">Les Grands Prés</a>
-    <nav aria-label="Navigation principale">
-      <details class="menu">
-        <summary>Menu</summary>
+    <div class="entete__interieur">
+      <a class="marque-site" href="index.html">
+        <img src="medias/site-coeur.svg" alt="" width="24" height="24">
+        Les Grands Prés
+      </a>
+      <button class="bouton-menu" id="ouvrir-menu-site" type="button" aria-label="Ouvrir le menu"
+              aria-haspopup="dialog" aria-controls="menu-site" aria-expanded="false" hidden>
+        <img src="medias/site-menu.svg" alt="" width="24" height="24">
+      </button>
+    </div>
+
+    <dialog class="menu-site" id="menu-site" aria-label="Menu du site">
+      <div class="entete__interieur">
+        <a class="marque-site" href="index.html">
+          <img src="medias/site-coeur-clair.svg" alt="" width="24" height="24">
+          Les Grands Prés
+        </a>
+        <form method="dialog">
+          <button class="bouton-menu" type="submit" aria-label="Fermer le menu" autofocus>
+            <img src="medias/site-fermer.svg" alt="" width="24" height="24">
+          </button>
+        </form>
+      </div>
+      <nav class="menu-site__navigation" aria-label="Navigation principale">
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="animaux.html">Les animaux</a></li>
           <li><a href="le-refuge.html">Le refuge</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
-      </details>
-    </nav>
+      </nav>
+    </dialog>
   </header>
   <main>
     <div class="contenu">
@@ -57,8 +80,36 @@
     </div>
   </main>
   <footer class="pied">
-    <p>Les Grands Prés</p>
-    <a href="mentions-legales.html">Mentions légales</a>
+    <div class="pied__interieur">
+      <a class="marque-site" href="index.html">
+        <img src="medias/site-coeur-clair.svg" alt="" width="24" height="24">
+        Les Grands Prés
+      </a>
+      <address class="pied__adresse">
+        <strong>Refuge animalier</strong>
+        <p>2 chemin des Grands Prés, 25550 Bavans</p>
+        <p>Accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+      </address>
+      <div class="pied__contact">
+        <a href="mailto:adoption@refuge-lesgrandspres.fr">
+          <img src="medias/site-courriel.svg" alt="" width="20" height="20">
+          <span>adoption@refuge-lesgrandspres.fr</span>
+        </a>
+        <a href="tel:+33353010022">
+          <img src="medias/site-telephone.svg" alt="" width="20" height="20">
+          <span>03 53 01 00 22</span>
+        </a>
+      </div>
+      <nav class="pied__navigation" aria-label="Navigation de pied de page">
+        <ul>
+          <li><a href="animaux.html">Les animaux</a></li>
+          <li><a href="le-refuge.html">Le refuge</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+      <p class="pied__copyright">© 2027 Les Grands Prés — association loi 1901</p>
+    </div>
   </footer>
 </body>
 </html>
