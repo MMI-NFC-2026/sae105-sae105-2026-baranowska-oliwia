@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les animaux à l’adoption — Les Grands Prés</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <a href="index.html">Les Grands Prés</a>
+    <nav aria-label="Navigation principale">
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="animaux.html" aria-current="page">Les animaux</a></li>
+          <li><a href="le-refuge.html">Le refuge</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+  <main>
+    <div class="contenu">
+      <h1>Les animaux à l’adoption</h1>
+      <p class="introduction">
+        Tous nos animaux sont identifiés, vaccinés et, à partir de six mois,
+        stérilisés. Les frais d’adoption couvrent une partie de ces soins.
+      </p>
+
+      <section aria-labelledby="titre-filtres">
+        <h2 id="titre-filtres">Filtrer les animaux</h2>
+        <form action="animaux.html#liste-animaux" method="get">
+          <p>
+            <label for="espece">Espèce</label>
+            <select id="espece" name="espece">
+              <option value="">Toutes les espèces</option>
+              <option value="chien">Chien</option>
+              <option value="chat">Chat</option>
+              <option value="lapin">Lapin</option>
+            </select>
+          </p>
+          <p>
+            <label for="age">Âge</label>
+            <select id="age" name="age">
+              <option value="">Tous les âges</option>
+              <option value="moins-1-an">Moins d’un an</option>
+              <option value="1-a-7-ans">De 1 à 7 ans</option>
+              <option value="8-ans-et-plus">8 ans et plus</option>
+            </select>
+          </p>
+          <button type="submit">Filtrer</button>
+        </form>
+        <!-- Le formulaire transmet les choix dans l’URL. Le traitement des
+             paramètres reste à relier au système de filtrage du site. -->
+      </section>
+
+      <section id="liste-animaux" aria-labelledby="titre-liste">
+        <h2 id="titre-liste">Les animaux à l’adoption</h2>
+        <ul class="cartes-animaux">
+          <li class="carte-animal">
+            <img class="carte-animal__photo" src="medias/accueil-gaia.webp"
+                 alt="Gaïa, chienne croisée berger." width="640" height="352">
+            <div class="carte-animal__texte">
+              <p class="accroche__etiquette">Chienne</p>
+              <h3><a href="gaia.html">Gaïa</a></h3>
+              <p>Femelle · 4 ans</p>
+              <p>Au refuge depuis septembre 2026</p>
+            </div>
+          </li>
+          <li class="carte-animal">
+            <img class="carte-animal__photo" src="medias/accueil-tic.webp"
+                 alt="Portrait de Tic, un chat." width="640" height="352" loading="lazy">
+            <div class="carte-animal__texte">
+              <p class="accroche__etiquette">Chat</p>
+              <h3>Tic</h3>
+              <p>Mâle · 8 mois</p>
+              <p>Au refuge depuis novembre 2026</p>
+            </div>
+          </li>
+          <li class="carte-animal">
+            <img class="carte-animal__photo" src="medias/accueil-biscotte.webp"
+                 alt="Portrait de Biscotte, une lapine." width="640" height="352" loading="lazy">
+            <div class="carte-animal__texte">
+              <p class="accroche__etiquette">Lapine</p>
+              <h3>Biscotte</h3>
+              <p>Femelle · 2 ans</p>
+              <p>Au refuge depuis octobre 2026</p>
+            </div>
+          </li>
+          <li class="carte-animal">
+            <img class="carte-animal__photo" src="medias/hector.webp"
+                 alt="Portrait d’Hector, un griffon." width="640" height="352" loading="lazy">
+            <div class="carte-animal__texte">
+              <p class="accroche__etiquette">Chien</p>
+              <h3><a href="hector.html">Hector</a></h3>
+              <p>Mâle · 10 ans</p>
+            </div>
+          </li>
+        </ul>
+        <!-- Deux cartes restent à ajouter avec le kit de contenu. -->
+      </section>
+    </div>
+  </main>
+  <footer class="pied">
+    <p>Les Grands Prés</p>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </footer>
+</body>
+</html>
