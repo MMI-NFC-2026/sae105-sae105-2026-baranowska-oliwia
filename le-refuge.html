@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le refuge — Les Grands Prés</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Base préparée avec ChatGPT (GPT-6).
+       Demande : « mais elle est ou la suite du html , car faut faire tout le site ein ».
+       Source : https://www.figma.com/design/7CERgH90RkI4yVgBkYXjSU/?node-id=6-1373 -->
+  <header class="entete">
+    <a href="index.html">Les Grands Prés</a>
+    <nav aria-label="Navigation principale">
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="animaux.html">Les animaux</a></li>
+          <li><a href="le-refuge.html" aria-current="page">Le refuge</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+  <!-- Intégration HTML accompagnée par ChatGPT (GPT-6).
+       Demande : « tu peux completer la page le refuge ».
+       Source des textes et de l’image : https://www.figma.com/design/7CERgH90RkI4yVgBkYXjSU/?node-id=6-1373 -->
+  <main>
+    <div class="contenu">
+      <nav aria-label="Fil d’Ariane">
+        <p><a href="index.html">Accueil</a> /
+          <span aria-current="page">Le refuge</span></p>
+      </nav>
+
+      <h1>Le refuge</h1>
+      <p class="introduction">
+        Créé en 1998 par une poignée d’habitants, le refuge des Grands Prés
+        accueille chaque année près de 300 animaux abandonnés ou trouvés.
+        Une association de 40 bénévoles et 3 salariés.
+      </p>
+
+      <figure class="refuge__video">
+        <img src="medias/accueil.webp"
+             alt="Un chien lève la tête vers la main qui le caresse."
+             width="320" height="208">
+        <figcaption>Aperçu de la vidéo de présentation du refuge.</figcaption>
+        <!-- Quand le kit sera disponible, remplace l’image d’aperçu par un
+             élément <video controls preload="none" poster="medias/accueil.webp">.
+             Ajoute la source vidéo et une piste <track kind="captions"
+             srclang="fr" label="Français"> avec les vrais noms des fichiers. -->
+      </figure>
+
+      <section>
+        <h2>Notre histoire</h2>
+        <p>
+          Tout a commencé dans une ancienne ferme de Bavans, avec dix enclos
+          montés à la main et un vieux tracteur. Le refuge n’avait alors ni
+          salarié ni subvention : seulement des habitants qui ne supportaient
+          plus de voir des chiens attachés au bord de la route.
+        </p>
+        <p>
+          Aujourd’hui, le refuge compte une chatterie, quarante boxes chauffés
+          et un pré de deux hectares. Il travaille avec quatre cliniques
+          vétérinaires de l’agglomération et ne pratique aucune euthanasie de
+          convenance.
+        </p>
+        <figure class="refuge__citation">
+          <blockquote>
+            <p>« Un refuge qui marche bien, c’est un refuge qui se vide. »</p>
+          </blockquote>
+          <figcaption>Jean-Marc Faivre, président</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>L’équipe</h2>
+        <ul class="refuge__equipe">
+          <li><strong>Jean-Marc Faivre</strong> — Président</li>
+          <li><strong>Amina Haddad</strong> — Soigneuse animalière</li>
+          <li><strong>Lucie Perrin</strong> — Responsable des adoptions</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Nos partenaires</h2>
+        <ul class="refuge__partenaires">
+          <li>Clinique vétérinaire des Tilleuls</li>
+          <li>Croquettes &amp; Cie</li>
+          <li>Pharmacie du Pont</li>
+          <li>Collège des Lumières</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="pied">
+    <p>Les Grands Prés</p>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </footer>
+</body>
+</html>
