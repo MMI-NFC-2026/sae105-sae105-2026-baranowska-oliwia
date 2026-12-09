@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Les Grands Prés</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Base préparée avec ChatGPT (GPT-6).
+       Demande : « mais elle est ou la suite du html , car faut faire tout le site ein ».
+       Source : https://www.figma.com/design/7CERgH90RkI4yVgBkYXjSU/?node-id=6-1541 -->
+  <header class="entete">
+    <a href="index.html">Les Grands Prés</a>
+    <nav aria-label="Navigation principale">
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="animaux.html">Les animaux</a></li>
+          <li><a href="le-refuge.html">Le refuge</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+  <main>
+    <div class="contenu">
+      <h1>Contact</h1>
+      <section aria-labelledby="titre-formulaire">
+        <h2 id="titre-formulaire">Écrire au refuge</h2>
+        <p class="a-completer">Formulaire de prévisualisation. L’envoi sera à configurer avant la publication.</p>
+        <form aria-labelledby="titre-formulaire">
+          <p><label for="nom">Nom</label>
+            <input id="nom" name="nom" autocomplete="name" required></p>
+          <p><label for="courriel">Courriel</label>
+            <input id="courriel" name="courriel" type="email" autocomplete="email" required></p>
+          <p><label for="telephone">Téléphone (facultatif)</label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel"></p>
+          <p><label for="objet">Objet</label>
+            <select id="objet" name="objet" required>
+              <option value="">Choisir un objet</option>
+              <option>Adoption</option>
+              <option>Famille d’accueil</option>
+              <option>Don</option>
+              <option>Animal trouvé</option>
+              <option>Autre</option>
+            </select></p>
+          <p><label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea></p>
+          <p><label><input name="consentement" type="checkbox" required>
+            J’accepte que mes données servent uniquement à traiter ma demande.</label></p>
+          <button type="submit" disabled>Envoyer</button>
+        </form>
+      </section>
+      <section>
+        <h2>Nous trouver</h2>
+        <p>2 chemin des Grands Prés, 25550 Bavans</p>
+        <p class="a-completer">À compléter avec les horaires et les coordonnées indiqués dans le kit.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="pied">
+    <p>Les Grands Prés</p>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </footer>
+</body>
+</html>
