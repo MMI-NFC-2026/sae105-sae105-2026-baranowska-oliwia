@@ -273,10 +273,6 @@ dt {
   color: var(--surface-accent);
   font-weight: 700;
 }
-
-/* En-tête, menu et pied de page du kit Figma Les Grands Prés.
-   Aide ChatGPT (GPT-6) : « c'est pas comme sur figma, regard ». */
-
 @font-face {
   font-family: "Chivo Mono Composants";
   src: url("medias/polices/chivo-mono.woff2") format("woff2");
@@ -489,8 +485,7 @@ html:has(.menu-site[open]) {
   font-size: .875rem;
   line-height: 1.45;
 }
-/* Aide ChatGPT (GPT-6) : « donne moi page par page a copier coller ».
-   Source graphique : Figma Les Grands Prés, kit 13. */
+
 .page-interieure > :is(main, .contenu) {
   font: 400 1rem/1.55 "Public Sans Composants", system-ui, sans-serif;
   background-image:
@@ -563,3 +558,156 @@ html:has(.menu-site[open]) {
   background: #e2e8f0;
   color: #475569;
 }
+
+.page-fiche .fiche-animal__portrait {
+  margin: 1.5rem 0;
+}
+
+.page-fiche .fiche-animal__portrait img {
+  display: block;
+  inline-size: 100%;
+  border-radius: .25rem;
+}
+
+.page-fiche figcaption {
+  margin-block-start: .5rem;
+}
+
+.page-fiche .contenu dl {
+  margin-block: 1rem;
+  padding: 1.25rem;
+  border-radius: .25rem;
+  background: #eef1f5;
+}
+
+.page-fiche .contenu dt {
+  color: var(--texte-secondaire);
+  font-size: .875rem;
+  text-transform: uppercase;
+}
+
+.page-fiche .contenu dd {
+  margin: .25rem 0 .875rem;
+  font-weight: 700;
+}
+
+.page-fiche .contenu dd:last-child {
+  margin-block-end: 0;
+}
+
+.page-fiche .fiche-animal__galerie {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.page-fiche .fiche-animal__galerie img {
+  display: block;
+  inline-size: 100%;
+  border-radius: .25rem;
+}
+/* le-refuge.html */
+.page-refuge .refuge__video,
+.page-refuge .refuge__citation {
+  margin: 1.5rem 0;
+}
+
+.page-refuge .refuge__video img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .25rem;
+}
+
+.page-refuge .refuge__citation {
+  padding: 1.25rem;
+  border-radius: .25rem;
+  background: var(--surface-accent);
+}
+
+.page-refuge .refuge__citation blockquote,
+.page-refuge .refuge__citation blockquote p {
+  margin: 0;
+}
+
+.page-refuge .refuge__equipe,
+.page-refuge .refuge__partenaires {
+  display: grid;
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.page-refuge .refuge__partenaires {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-refuge .refuge__partenaires li {
+  display: grid;
+  place-items: center;
+  min-block-size: 72px;
+  padding: .5rem;
+  border: 1px solid #d5dbe3;
+  border-radius: .25rem;
+  background: #fafbfc;
+  text-align: center;
+  font-weight: 700;
+}
+.page-contact .contenu :is(input:not([type="checkbox"]), select, textarea) {
+  background: #fafbfc;
+}
+
+.page-contact label[for="consentement"] {
+  display: flex;
+  align-items: flex-start;
+  gap: .625rem;
+  font-weight: 400;
+}
+
+.page-contact #consentement {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--accent);
+}
+
+.page-contact :is(#aide-courriel, #statut-envoi) {
+  color: var(--texte-secondaire);
+  font-size: .875rem;
+}
+
+.page-contact .contenu address {
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+.page-mentions .contenu section {
+  margin-block: 1.5rem;
+  padding-block-start: 1rem;
+  border-top: 1px solid #d5dbe3;
+}
+
+.page-mentions .contenu h2 {
+  margin-block-end: .5rem;
+  font: 700 1rem/1.2 "Public Sans Composants", system-ui, sans-serif;
+}
+.page-404 .contenu {
+  min-block-size: 520px;
+}
+
+.page-404 #recherche-site:not([hidden]) {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+  margin-block: 1.5rem;
+}
+
+.page-404 #terme-recherche {
+  min-block-size: 48px;
+  margin: 0;
+}
+
+.page-404 #pages-recherche {
+  padding-inline-start: 1.25rem;
+}
+
