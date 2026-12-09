@@ -7,9 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Base préparée avec ChatGPT (GPT-6).
-       Demande : « mais elle est ou la suite du html , car faut faire tout le site ein ».
-       Source : https://www.figma.com/design/7CERgH90RkI4yVgBkYXjSU/?node-id=6-1541 -->
+  
   <header class="entete">
     <a href="index.html">Les Grands Prés</a>
     <nav aria-label="Navigation principale">
@@ -24,20 +22,40 @@
       </details>
     </nav>
   </header>
+  
   <main>
     <div class="contenu">
+      <nav aria-label="Fil d’Ariane">
+        <p><a href="index.html">Accueil</a> /
+          <span aria-current="page">Contact</span></p>
+      </nav>
+
       <h1>Contact</h1>
+      <p class="introduction">
+        Une question sur un animal, une adoption, un don ? Écrivez-nous :
+        nous répondons sous 48 heures. Pour un animal trouvé, appelez-nous
+        directement.
+      </p>
+
       <section aria-labelledby="titre-formulaire">
         <h2 id="titre-formulaire">Écrire au refuge</h2>
-        <p class="a-completer">Formulaire de prévisualisation. L’envoi sera à configurer avant la publication.</p>
-        <form aria-labelledby="titre-formulaire">
-          <p><label for="nom">Nom</label>
-            <input id="nom" name="nom" autocomplete="name" required></p>
-          <p><label for="courriel">Courriel</label>
-            <input id="courriel" name="courriel" type="email" autocomplete="email" required></p>
-          <p><label for="telephone">Téléphone (facultatif)</label>
-            <input id="telephone" name="telephone" type="tel" autocomplete="tel"></p>
-          <p><label for="objet">Objet</label>
+        <form method="post" aria-labelledby="titre-formulaire">
+          <p>
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" autocomplete="name" required>
+          </p>
+          <p>
+            <label for="courriel">Courriel</label>
+            <input id="courriel" name="courriel" type="email"
+                   autocomplete="email" aria-describedby="aide-courriel" required>
+            <small id="aide-courriel">Pour vous répondre — jamais transmis.</small>
+          </p>
+          <p>
+            <label for="telephone">Téléphone (facultatif)</label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel">
+          </p>
+          <p>
+            <label for="objet">Objet</label>
             <select id="objet" name="objet" required>
               <option value="">Choisir un objet</option>
               <option>Adoption</option>
@@ -45,18 +63,32 @@
               <option>Don</option>
               <option>Animal trouvé</option>
               <option>Autre</option>
-            </select></p>
-          <p><label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea></p>
-          <p><label><input name="consentement" type="checkbox" required>
-            J’accepte que mes données servent uniquement à traiter ma demande.</label></p>
-          <button type="submit" disabled>Envoyer</button>
+            </select>
+          </p>
+          <p>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </p>
+          <p>
+            <label for="consentement">
+              <input id="consentement" name="consentement" type="checkbox" required>
+              J’accepte que mes données servent uniquement à traiter ma demande.
+            </label>
+          </p>
+          <p id="statut-envoi">L’envoi est indisponible dans cette version.</p>
+          <button type="submit" disabled aria-describedby="statut-envoi">Envoyer le message</button>
         </form>
       </section>
-      <section>
-        <h2>Nous trouver</h2>
-        <p>2 chemin des Grands Prés, 25550 Bavans</p>
-        <p class="a-completer">À compléter avec les horaires et les coordonnées indiqués dans le kit.</p>
+
+      <section aria-labelledby="titre-coordonnees">
+        <h2 id="titre-coordonnees">Nous trouver</h2>
+        <address>
+          <p>2 chemin des Grands Prés<br>25550 Bavans</p>
+          <p><a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
+          <p><a href="tel:+33353010022">03 53 01 00 22</a></p>
+        </address>
+        <p>Accueil du public mercredi et samedi de 14 h à 18 h, et dimanche de 10 h à 12 h.</p>
+        <!-- Le plan illustré de Figma sera intégré lors de la mise en forme. -->
       </section>
     </div>
   </main>
