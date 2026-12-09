@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable — Les Grands Prés</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/src/js/recherche-404.js" defer></script>
+</head>
+<body>
+
+  <header class="entete">
+    <a href="/index.html">Les Grands Prés</a>
+    <nav aria-label="Navigation principale">
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="/index.html">Accueil</a></li>
+          <li><a href="/animaux.html">Les animaux</a></li>
+          <li><a href="/le-refuge.html">Le refuge</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+  
+    <div class="contenu">
+      <nav aria-label="Fil d’Ariane">
+        <p><a href="/index.html">Accueil</a> /
+          <span aria-current="page">Page introuvable</span></p>
+      </nav>
+
+      <p class="accroche__etiquette">404</p>
+      <h1>Page introuvable</h1>
+      <p>Cette page n’existe pas ou a peut-être changé d’adresse. Essayez une recherche pour retrouver votre chemin.</p>
+
+      <form id="recherche-site" role="search" hidden>
+        <label for="terme-recherche">Rechercher sur le site</label>
+        <input id="terme-recherche" name="q" type="search" placeholder="Ex. Gaïa, adoption…" required>
+        <button type="submit">Rechercher</button>
+      </form>
+
+      <p id="statut-recherche" role="status"></p>
+      <ul id="pages-recherche" aria-label="Pages du site">
+        <li data-mots="les grands prés refuge accueil">
+          <a href="/index.html">Accueil</a>
+        </li>
+        <li data-mots="animal chien chat lapin adoption adopter tic biscotte">
+          <a href="/animaux.html">Les animaux à l’adoption</a>
+        </li>
+        <li data-mots="chien chienne berger adoption adopter">
+          <a href="/gaia.html">Gaïa</a>
+        </li>
+        <li data-mots="chien griffon senior adoption adopter">
+          <a href="/hector.html">Hector</a>
+        </li>
+        <li data-mots="histoire équipe association partenaires bénévoles vidéo">
+          <a href="/le-refuge.html">Le refuge</a>
+        </li>
+        <li data-mots="courriel téléphone horaires adresse demander adoption">
+          <a href="/contact.html">Contact</a>
+        </li>
+        <li data-mots="crédits données personnelles hébergement">
+          <a href="/mentions-legales.html">Mentions légales</a>
+        </li>
+      </ul>
+
+      <p><a class="accroche__lien" href="/index.html">Retour à l’accueil</a></p>
+    </div>
+  </main>
+  <footer class="pied">
+    <p>Les Grands Prés</p>
+    <a href="/mentions-legales.html">Mentions légales</a>
+  </footer>
+</body>
+</html>
