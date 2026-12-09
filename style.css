@@ -1,0 +1,303 @@
+:root {
+  --surface: #f8fafc;
+  --surface-accent: #e0e7ff;
+  --texte: #0f172a;
+  --texte-secondaire: #475569;
+  --accent: #3730a3;
+  --degrade-debut: #312e81;
+  --degrade-fin: #0a7c8c;
+  --trait-grille: #dce2e9;
+  --pas-grille: 24px;
+}
+
+body {
+  margin: 0;
+  color: var(--texte);
+  background: var(--surface);
+  font-family: "Public Sans", system-ui, sans-serif;
+}
+
+.accroche {
+  padding: 1.5rem 1.25rem 2rem;
+  background-image:
+    repeating-linear-gradient(to right, var(--trait-grille) 0 1px, transparent 1px var(--pas-grille)),
+    repeating-linear-gradient(to bottom, var(--trait-grille) 0 1px, transparent 1px var(--pas-grille));
+}
+
+.accroche__etiquette {
+  display: inline-block;
+  margin: 0;
+  padding: .25rem .75rem;
+  border-radius: .25rem;
+  background: var(--surface-accent);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.accroche__titre {
+  margin: 1rem 0;
+  color: var(--degrade-debut);
+  font-family: "Chivo Mono", monospace;
+  font-size: 2.0625rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+@supports (background-clip: text) {
+  .accroche__titre {
+    background-image: linear-gradient(to right, var(--degrade-debut), var(--degrade-fin));
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .accroche__titre {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+.accroche__intro {
+  max-inline-size: 40rem;
+  margin: 0 0 1rem;
+  color: var(--texte-secondaire);
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+.accroche__lien {
+  display: inline-block;
+  padding: .875rem 1.25rem;
+  border-radius: .25rem;
+  color: var(--surface);
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.accroche__lien:focus-visible {
+  outline: 3px solid var(--texte);
+  outline-offset: 3px;
+}
+
+.entete, .pied, .contenu {
+  max-inline-size: 45rem;
+  margin-inline: auto;
+  padding: 1.25rem;
+}
+
+.entete {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  border-bottom: 1px solid var(--trait-grille);
+}
+
+.entete a, .pied a, .contenu a {
+  color: var(--accent);
+}
+
+.contenu {
+  line-height: 1.55;
+}
+
+.contenu > :first-child {
+  margin-block-start: 0;
+}
+
+.contenu section {
+  margin-block: 2rem;
+}
+
+.pied {
+  border-top: 1px solid var(--trait-grille);
+}
+
+.menu ul {
+  margin-block: .5rem 0;
+  padding-inline-start: 1.25rem;
+}
+
+.menu summary, .menu a {
+  display: list-item;
+  min-block-size: 44px;
+  line-height: 44px;
+}
+
+.menu a {
+  display: inline-block;
+}
+
+a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration-thickness: .16em;
+}
+
+a:focus-visible, summary:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+form p {
+  margin-block: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+}
+
+input:not([type="checkbox"]), select, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-block-size: 44px;
+  margin-block: .25rem;
+  padding: .5rem;
+  color: var(--texte);
+  border: 1px solid var(--texte-secondaire);
+  border-radius: .25rem;
+  font: inherit;
+}
+
+textarea {
+  min-block-size: 8rem;
+}
+
+.a-completer {
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface-accent);
+}
+
+dt {
+  font-weight: 700;
+}
+
+.accueil-interieur {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+}
+
+.accroche__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border-radius: .25rem;
+}
+
+.accroche__lien {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  text-decoration: none;
+}
+
+.accroche__lien img {
+  flex: none;
+}
+
+.animaux-accueil,
+.etapes-accueil,
+.temoignage-accueil,
+.famille-accueil {
+  padding: 2rem 1.25rem;
+}
+
+.animaux-accueil {
+  background: #eef1f5;
+}
+
+.accueil-interieur h2 {
+  margin: 0 0 1.25rem;
+  font: 800 1.75rem/1.1 "Chivo Mono", monospace;
+}
+
+.cartes-animaux {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte-animal {
+  overflow: hidden;
+  border: 1px solid #d5dbe3;
+  border-radius: .25rem;
+  background: #fafbfc;
+}
+
+.carte-animal__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.carte-animal__texte {
+  padding: 1rem;
+}
+
+.carte-animal__texte h3,
+.etapes-adoption h3 {
+  margin: .5rem 0 .25rem;
+  font: 600 1.1875rem/1.25 "Chivo Mono", monospace;
+}
+
+.carte-animal__texte p:not(.accroche__etiquette) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .5rem 0 0;
+  font-size: .875rem;
+  color: var(--texte-secondaire);
+}
+
+.carte-animal__texte img {
+  flex: none;
+}
+
+.etapes-adoption {
+  display: grid;
+  gap: 1.25rem;
+  padding-inline-start: 2rem;
+}
+
+.etapes-adoption li {
+  padding-inline-start: .5rem;
+}
+
+.etapes-adoption li::marker {
+  font: 800 1.5rem "Chivo Mono", monospace;
+  color: var(--accent);
+}
+
+.etapes-adoption p {
+  margin: 0;
+  color: var(--texte-secondaire);
+}
+
+.temoignage-accueil {
+  color: var(--surface);
+  background: var(--texte);
+}
+
+.temoignage-accueil blockquote {
+  margin: 0 0 1rem;
+  font: 600 1.4375rem/1.2 "Chivo Mono", monospace;
+}
+
+.temoignage-accueil blockquote p {
+  margin: 0;
+}
+
+.temoignage-accueil figcaption {
+  color: var(--surface-accent);
+  font-weight: 700;
+}
