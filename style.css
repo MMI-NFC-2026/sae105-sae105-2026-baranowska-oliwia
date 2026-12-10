@@ -612,11 +612,15 @@ html:has(.menu-site[open]) {
   margin: 1.5rem 0;
 }
 
-.page-refuge .refuge__video img {
+.refuge__video {
+  margin: 1.5rem 0;
+}
+
+.refuge__video video {
   display: block;
   inline-size: 100%;
+  block-size: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
   border-radius: .25rem;
 }
 
@@ -711,3 +715,49 @@ html:has(.menu-site[open]) {
   padding-inline-start: 1.25rem;
 }
 
+.refuge__partenaires .partenaire {
+  align-content: center;
+  gap: .5rem;
+  padding: .875rem .5rem;
+}
+
+.partenaire__logo {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  block-size: 2rem;
+  padding-inline: .35rem;
+  border-radius: .25rem;
+  background: var(--logo-fond);
+  color: var(--logo-texte);
+  font: 800 .875rem/1 "Chivo Mono Composants", monospace;
+}
+
+.partenaire__nom {
+  font-size: .875rem;
+  line-height: 1.25;
+}
+
+.partenaire--tilleuls {
+  --logo-fond: #dceee4;
+  --logo-texte: #18543b;
+}
+
+.partenaire--croquettes {
+  --logo-fond: #fae7cd;
+  --logo-texte: #713e0e;
+}
+
+.partenaire--pharmacie {
+  --logo-fond: #dbeafe;
+  --logo-texte: #1e3a8a;
+}
+
+.partenaire--pharmacie .partenaire__logo {
+  font-size: 1.5rem;
+}
+
+.partenaire--college {
+  --logo-fond: #ede3ff;
+  --logo-texte: #512780;
+}

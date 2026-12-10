@@ -36,12 +36,27 @@
         </form>
       </div>
       <nav class="menu-site__navigation" aria-label="Navigation principale">
-        <ul>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="animaux.html">Les animaux</a></li>
-          <li><a href="le-refuge.html" aria-current="page">Le refuge</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+    <<ul class="refuge__partenaires">
+  <li class="partenaire partenaire--tilleuls">
+    <span class="partenaire__logo" aria-hidden="true">VT</span>
+    <span class="partenaire__nom">Clinique vétérinaire des Tilleuls</span>
+  </li>
+
+  <li class="partenaire partenaire--croquettes">
+    <span class="partenaire__logo" aria-hidden="true">C&amp;C</span>
+    <span class="partenaire__nom">Croquettes &amp; Cie</span>
+  </li>
+
+  <li class="partenaire partenaire--pharmacie">
+    <span class="partenaire__logo" aria-hidden="true">+</span>
+    <span class="partenaire__nom">Pharmacie du Pont</span>
+  </li>
+
+  <li class="partenaire partenaire--college">
+    <span class="partenaire__logo" aria-hidden="true">CL</span>
+    <span class="partenaire__nom">Collège des Lumières</span>
+  </li>
+</ul>
       </nav>
     </dialog>
   </header>
@@ -60,12 +75,18 @@
         Une association de 40 bénévoles et 3 salariés.
       </p>
 
+      <!-- Aide ChatGPT (GPT-6) : demande d’une vidéo de refuge de moins de 50 Mo. -->
       <figure class="refuge__video">
-        <img src="medias/accueil.webp"
-             alt="Un chien lève la tête vers la main qui le caresse."
-             width="320" height="208">
-        <figcaption>Aperçu de la vidéo de présentation du refuge.</figcaption>
-      
+        <video controls playsinline preload="none" poster="medias/refuge-apercu.webp"
+               width="960" height="540" aria-label="Une bénévole avec un chien en refuge"
+               aria-describedby="description-video-refuge">
+          <source src="medias/refuge.mp4" type="video/mp4">
+          <a href="medias/refuge.mp4">Ouvrir la vidéo</a>
+        </video>
+        <figcaption id="description-video-refuge">
+          Vidéo d’illustration sans son. Une bénévole, assise au sol,
+          caresse un chien qui se couche près d’elle.
+        </figcaption>
       </figure>
 
       <section>
@@ -101,12 +122,27 @@
 
       <section>
         <h2>Nos partenaires</h2>
-        <ul class="refuge__partenaires">
-          <li>Clinique vétérinaire des Tilleuls</li>
-          <li>Croquettes &amp; Cie</li>
-          <li>Pharmacie du Pont</li>
-          <li>Collège des Lumières</li>
-        </ul>
+         <ul class="refuge__partenaires">
+  <li class="partenaire partenaire--tilleuls">
+    <span class="partenaire__logo" aria-hidden="true">VT</span>
+    <span class="partenaire__nom">Clinique vétérinaire des Tilleuls</span>
+  </li>
+
+  <li class="partenaire partenaire--croquettes">
+    <span class="partenaire__logo" aria-hidden="true">C&amp;C</span>
+    <span class="partenaire__nom">Croquettes &amp; Cie</span>
+  </li>
+
+  <li class="partenaire partenaire--pharmacie">
+    <span class="partenaire__logo" aria-hidden="true">+</span>
+    <span class="partenaire__nom">Pharmacie du Pont</span>
+  </li>
+
+  <li class="partenaire partenaire--college">
+    <span class="partenaire__logo" aria-hidden="true">CL</span>
+    <span class="partenaire__nom">Collège des Lumières</span>
+  </li>
+</ul>
       </section>
     </div>
   </main>
