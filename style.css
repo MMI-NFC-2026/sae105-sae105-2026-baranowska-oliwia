@@ -606,7 +606,6 @@ html:has(.menu-site[open]) {
   inline-size: 100%;
   border-radius: .25rem;
 }
-/* le-refuge.html */
 .page-refuge .refuge__video,
 .page-refuge .refuge__citation {
   margin: 1.5rem 0;
@@ -636,18 +635,18 @@ html:has(.menu-site[open]) {
 }
 
 .page-refuge .refuge__equipe,
-.page-refuge .refuge__partenaires {
+.refuge__partenaires {
   display: grid;
   gap: .75rem;
   padding: 0;
   list-style: none;
 }
 
-.page-refuge .refuge__partenaires {
+.refuge__partenaires {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.page-refuge .refuge__partenaires li {
+.refuge__partenaires li {
   display: grid;
   place-items: center;
   min-block-size: 72px;
@@ -722,42 +721,75 @@ html:has(.menu-site[open]) {
 }
 
 .partenaire__logo {
-  display: grid;
-  place-items: center;
-  min-inline-size: 2rem;
-  block-size: 2rem;
-  padding-inline: .35rem;
-  border-radius: .25rem;
-  background: var(--logo-fond);
-  color: var(--logo-texte);
-  font: 800 .875rem/1 "Chivo Mono Composants", monospace;
+  display: block;
+  inline-size: 3.75rem;
+  block-size: 3.75rem;
+  max-inline-size: 100%;
+  object-fit: contain;
 }
 
 .partenaire__nom {
   font-size: .875rem;
   line-height: 1.25;
 }
-
-.partenaire--tilleuls {
-  --logo-fond: #dceee4;
-  --logo-texte: #18543b;
+.fiche-animal__liste,
+.carrousel-hector {
+  padding: 0;
+  list-style: none;
 }
 
-.partenaire--croquettes {
-  --logo-fond: #fae7cd;
-  --logo-texte: #713e0e;
+.fiche-animal__liste li {
+  padding-inline-start: 1.5rem;
+  margin-block-end: .5rem;
+  background: url("medias/fiche-coche.svg") no-repeat left .25rem / 1rem 1rem;
 }
 
-.partenaire--pharmacie {
-  --logo-fond: #dbeafe;
-  --logo-texte: #1e3a8a;
+.page-fiche .carrousel-hector img {
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 
-.partenaire--pharmacie .partenaire__logo {
-  font-size: 1.5rem;
+.page-fiche .carrousel-hector--actif {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
 }
 
-.partenaire--college {
-  --logo-fond: #ede3ff;
-  --logo-texte: #512780;
+.carrousel-hector--actif li {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+.carrousel-hector__boutons:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.carrousel-hector__boutons p {
+  margin: 0;
+}
+
+.page-interieure .carrousel-hector__boutons [aria-disabled="true"] {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.page-animaux section[aria-labelledby="titre-filtres"] {
+  padding: 1.25rem;
+  border: 1px solid #d5dbe3;
+  border-radius: .25rem;
+  background: #eef1f5;
+}
+
+.contact__plan {
+  margin: 1.25rem 0 0;
+}
+
+.contact__plan img {
+  display: block;
+  border-radius: .25rem;
 }

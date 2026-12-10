@@ -6,10 +6,10 @@
   <title>Les animaux à l’adoption — Les Grands Prés</title>
   <link rel="stylesheet" href="style.css">
   <script src="src/js/menu-site.js" defer></script>
+  <script src="src/js/filtres-animaux.js" defer></script>
 </head>
-<body>
-  <!-- En-tête et menu : maquette Figma Les Grands Prés, kit 13.
-       Icônes Lucide fournies dans Figma : licence ISC. -->
+<body class="page-interieure page-animaux">
+ 
   <header class="entete">
     <div class="entete__interieur">
       <a class="marque-site" href="index.html">
@@ -46,6 +46,10 @@
   </header>
   <main>
     <div class="contenu">
+      <nav aria-label="Fil d’Ariane">
+        <p><a href="index.html">Accueil</a> /
+          <span aria-current="page">Les animaux</span></p>
+      </nav>
       <h1>Les animaux à l’adoption</h1>
       <p class="introduction">
         Tous nos animaux sont identifiés, vaccinés et, à partir de six mois,
@@ -54,37 +58,35 @@
 
       <section aria-labelledby="titre-filtres">
         <h2 id="titre-filtres">Filtrer les animaux</h2>
-        <form action="animaux.html#liste-animaux" method="get">
+        <form id="formulaire-filtres" action="animaux.html#liste-animaux" method="get">
           <p>
             <label for="espece">Espèce</label>
             <select id="espece" name="espece">
-              <option value="">Toutes les espèces</option>
-              <option value="chien">Chien</option>
-              <option value="chat">Chat</option>
-              <option value="lapin">Lapin</option>
+              <option value="">Toutes</option>
+              <option value="chien">Chiens</option>
+              <option value="chat">Chats</option>
+              <option value="lapin">Lapins</option>
             </select>
           </p>
           <p>
             <label for="age">Âge</label>
             <select id="age" name="age">
-              <option value="">Tous les âges</option>
-              <option value="moins-1-an">Moins d’un an</option>
-              <option value="1-a-7-ans">De 1 à 7 ans</option>
-              <option value="8-ans-et-plus">8 ans et plus</option>
+              <option value="">Tous</option>
+              <option value="jeune">Jeune</option>
+              <option value="adulte">Adulte</option>
+              <option value="senior">Senior</option>
             </select>
           </p>
           <button type="submit">Filtrer</button>
         </form>
-        <!-- Le formulaire transmet les choix dans l’URL. Le traitement des
-             paramètres reste à relier au système de filtrage du site. -->
       </section>
 
       <section id="liste-animaux" aria-labelledby="titre-liste">
-        <h2 id="titre-liste">Les animaux à l’adoption</h2>
+        <h2 id="titre-liste">6 animaux à l’adoption</h2>
         <ul class="cartes-animaux">
-          <li class="carte-animal">
+          <li class="carte-animal" data-espece="chien" data-age="adulte">
             <img class="carte-animal__photo" src="medias/accueil-gaia.webp"
-                 alt="Gaïa, chienne croisée berger." width="640" height="352">
+                 alt="Une chienne au pelage clair dans l’herbe." width="640" height="352">
             <div class="carte-animal__texte">
               <p class="accroche__etiquette">Chienne</p>
               <h3><a href="gaia.html">Gaïa</a></h3>
@@ -92,9 +94,9 @@
               <p>Au refuge depuis septembre 2026</p>
             </div>
           </li>
-          <li class="carte-animal">
+          <li class="carte-animal" data-espece="chat" data-age="jeune">
             <img class="carte-animal__photo" src="medias/accueil-tic.webp"
-                 alt="Portrait de Tic, un chat." width="640" height="352" loading="lazy">
+                 alt="Un chat tigré lève la patte contre une grille." width="640" height="352" loading="lazy">
             <div class="carte-animal__texte">
               <p class="accroche__etiquette">Chat</p>
               <h3>Tic</h3>
@@ -102,9 +104,9 @@
               <p>Au refuge depuis novembre 2026</p>
             </div>
           </li>
-          <li class="carte-animal">
+          <li class="carte-animal" data-espece="lapin" data-age="adulte">
             <img class="carte-animal__photo" src="medias/accueil-biscotte.webp"
-                 alt="Portrait de Biscotte, une lapine." width="640" height="352" loading="lazy">
+                 alt="Un lapin roux dans une niche en bois." width="640" height="352" loading="lazy">
             <div class="carte-animal__texte">
               <p class="accroche__etiquette">Lapine</p>
               <h3>Biscotte</h3>
@@ -112,17 +114,37 @@
               <p>Au refuge depuis octobre 2026</p>
             </div>
           </li>
-          <li class="carte-animal">
-            <img class="carte-animal__photo" src="medias/hector.webp"
-                 alt="Portrait d’Hector, un griffon." width="640" height="352" loading="lazy">
+          <li class="carte-animal" data-espece="chien" data-age="senior">
+            <img class="carte-animal__photo" src="medias/gaia-autre-compagnon.webp"
+                 alt="Un chien noir et feu au museau gris." width="640" height="352" loading="lazy">
             <div class="carte-animal__texte">
               <p class="accroche__etiquette">Chien</p>
               <h3><a href="hector.html">Hector</a></h3>
               <p>Mâle · 10 ans</p>
+              <p>Au refuge depuis mai 2026</p>
+            </div>
+          </li>
+          <li class="carte-animal" data-espece="chat" data-age="adulte">
+            <img class="carte-animal__photo" src="medias/plume.webp"
+                 alt="Une chatte tricolore regarde au travers de barreaux clairs." width="640" height="352" loading="lazy">
+            <div class="carte-animal__texte">
+              <p class="accroche__etiquette">Chatte</p>
+              <h3>Plume</h3>
+              <p>Femelle · 6 ans</p>
+              <p>Au refuge depuis juillet 2026</p>
+            </div>
+          </li>
+          <li class="carte-animal" data-espece="chien" data-age="jeune">
+            <img class="carte-animal__photo" src="medias/rocky.webp"
+                 alt="Un jeune chien brun et blanc se tient près d’une personne." width="640" height="352" loading="lazy">
+            <div class="carte-animal__texte">
+              <p class="accroche__etiquette">Chien</p>
+              <h3>Rocky</h3>
+              <p>Mâle · 1 an</p>
+              <p>Au refuge depuis décembre 2026</p>
             </div>
           </li>
         </ul>
-        <!-- Deux cartes restent à ajouter avec le kit de contenu. -->
       </section>
     </div>
   </main>

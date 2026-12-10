@@ -7,11 +7,8 @@
   <link rel="stylesheet" href="style.css">
   <script src="src/js/menu-site.js" defer></script>
 </head>
-<body>
-  
-  <!-- En-tête et menu : maquette Figma Les Grands Prés, kit 13.
-       Icônes Lucide fournies dans Figma : licence ISC. -->
-  <header class="entete">
+<body class="page-interieure page-contact">
+   <header class="entete">
     <div class="entete__interieur">
       <a class="marque-site" href="index.html">
         <img src="medias/site-coeur.svg" alt="" width="24" height="24">
@@ -62,16 +59,22 @@
 
       <section aria-labelledby="titre-formulaire">
         <h2 id="titre-formulaire">Écrire au refuge</h2>
-        <form method="post" aria-labelledby="titre-formulaire">
+        <!-- Formulaire HTML Netlify : https://docs.netlify.com/manage/forms/setup/ -->
+        <form name="contact" method="post" data-netlify="true" netlify-honeypot="champ-piege"
+              aria-labelledby="titre-formulaire">
+          <p hidden>
+            <label for="champ-piege">Laissez ce champ vide</label>
+            <input id="champ-piege" name="champ-piege" autocomplete="off">
+          </p>
           <p>
             <label for="nom">Nom</label>
             <input id="nom" name="nom" autocomplete="name" required>
           </p>
           <p>
             <label for="courriel">Courriel</label>
-            <input id="courriel" name="courriel" type="email"
+            <input id="courriel" name="email" type="email"
                    autocomplete="email" aria-describedby="aide-courriel" required>
-            <small id="aide-courriel">Pour vous répondre — jamais transmis.</small>
+            <small id="aide-courriel">Pour vous répondre à propos de votre demande.</small>
           </p>
           <p>
             <label for="telephone">Téléphone (facultatif)</label>
@@ -82,6 +85,7 @@
             <select id="objet" name="objet" required>
               <option value="">Choisir un objet</option>
               <option>Adoption</option>
+              <option>Parrainage</option>
               <option>Famille d’accueil</option>
               <option>Don</option>
               <option>Animal trouvé</option>
@@ -98,8 +102,7 @@
               J’accepte que mes données servent uniquement à traiter ma demande.
             </label>
           </p>
-          <p id="statut-envoi">L’envoi est indisponible dans cette version.</p>
-          <button type="submit" disabled aria-describedby="statut-envoi">Envoyer le message</button>
+          <button type="submit">Envoyer le message</button>
         </form>
       </section>
 
@@ -111,7 +114,13 @@
           <p><a href="tel:+33353010022">03 53 01 00 22</a></p>
         </address>
         <p>Accueil du public mercredi et samedi de 14 h à 18 h, et dimanche de 10 h à 12 h.</p>
-        <!-- Le plan illustré de Figma sera intégré lors de la mise en forme. -->
+
+        <figure class="contact__plan">
+          <img src="medias/plan-contact.png"
+               alt="Plan schématique de Bavans, avec un repère indiquant le refuge Les Grands Prés."
+               width="312" height="200" loading="lazy">
+          <figcaption>Plan d’accès illustré du refuge.</figcaption>
+        </figure>
       </section>
     </div>
   </main>

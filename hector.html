@@ -6,8 +6,9 @@
   <title>Hector — Les Grands Prés</title>
   <link rel="stylesheet" href="style.css">
   <script src="src/js/menu-site.js" defer></script>
+  <script src="src/js/carrousel-hector.js" defer></script>
 </head>
-<body>
+<body class="page-interieure page-fiche">
   <!-- En-tête et menu : maquette Figma Les Grands Prés, kit 13.
        Icônes Lucide fournies dans Figma : licence ISC. -->
   <header class="entete">
@@ -46,36 +47,117 @@
   </header>
   <main>
     <div class="contenu">
-      <p><a href="animaux.html">Retour aux animaux</a></p>
+      <nav aria-label="Fil d’Ariane">
+        <p><a href="index.html">Accueil</a> /
+          <a href="animaux.html">Les animaux</a> /
+          <span aria-current="page">Hector</span></p>
+      </nav>
+
       <p class="accroche__etiquette">Chien</p>
       <h1>Hector</h1>
-      <p class="a-completer">À compléter avec le portrait et la photo de Hector.</p>
+      <p class="introduction">
+        Dix ans, une barbe grise et un calme à toute épreuve. Hector a passé
+        sa vie avec une dame partie en maison de retraite : il cherche un
+        canapé pour ses vieux jours.
+      </p>
+
+      <figure class="fiche-animal__portrait">
+        <img src="medias/hector-portrait.webp"
+             alt="Hector, chien au pelage noir et feu et au museau gris."
+             width="320" height="213">
+      </figure>
+
       <section>
         <h2>Infos pratiques</h2>
         <dl>
-          <dt>Espèce</dt><dd>Chien, griffon</dd>
-          <dt>Âge</dt><dd>10 ans</dd>
-          <dt>Sexe</dt><dd>Mâle, castré</dd>
-          <dt>Ententes</dt><dd>Bon avec les enfants, les chiens et les chats</dd>
-          <dt>Frais d’adoption</dt><dd>80 € (tarif senior)</dd>
+          <dt>Espèce</dt>
+          <dd>Chien, griffon</dd>
+          <dt>Âge</dt>
+          <dd>10 ans</dd>
+          <dt>Sexe</dt>
+          <dd>Mâle, castré</dd>
+          <dt>Ententes</dt>
+          <dd>Bon avec les enfants, les chiens et les chats</dd>
+          <dt>Frais d’adoption</dt>
+          <dd>80 € (tarif senior)</dd>
         </dl>
-        <p><a href="contact.html">Contacter le refuge pour rencontrer Hector</a></p>
       </section>
+
       <section>
         <h2>Ce qu’il faut savoir</h2>
-        <p class="a-completer">À compléter avec les informations du kit.</p>
+        <ul class="fiche-animal__liste">
+          <li>Il est propre et parfaitement sociable.</li>
+          <li>Il préfère les promenades tranquilles aux longues courses.</li>
+          <li>Il suit un traitement léger contre l’arthrose, fourni pendant trois mois.</li>
+          <li>Il est identifié, vacciné et castré.</li>
+        </ul>
       </section>
+
       <section>
         <h2>Son foyer idéal</h2>
-        <p class="a-completer">À compléter avec le texte du kit.</p>
+        <p>
+          Un appartement lui convient très bien, de préférence sans trop
+          d’escaliers. Idéal pour une personne retraitée ou une famille tranquille.
+        </p>
       </section>
+
+      <section>
+        <h2>Parrainer Hector</h2>
+        <p>
+          Vous ne pouvez pas adopter, mais vous voulez l’aider ? Avec 15 € par mois,
+          vous financez ses soins jusqu’à son adoption. Chaque mois, vous recevez de
+          ses nouvelles et une photo.
+        </p>
+        <h3>Ce que paie le parrainage</h3>
+        <ul class="fiche-animal__liste">
+          <li>Ses croquettes pour chien âgé</li>
+          <li>Son traitement contre l’arthrose</li>
+          <li>Ses visites chez le vétérinaire</li>
+        </ul>
+        <p><a class="accroche__lien" href="contact.html#titre-formulaire">
+          Parrainer Hector
+          <img src="medias/accueil-fleche.svg" alt="" width="24" height="24">
+        </a></p>
+      </section>
+
       <section>
         <h2>En images</h2>
-        <p class="a-completer">À compléter avec les photos et le carrousel.</p>
+        <ul class="fiche-animal__galerie carrousel-hector" id="galerie-hector" aria-label="Photos de la fiche Hector">
+          <li>
+            <img src="medias/hector-galerie-1.webp"
+                 alt="Un chien clair dort sous une couverture."
+                 width="640" height="640" loading="lazy">
+          </li>
+          <li>
+            <img src="medias/hector-galerie-2.webp"
+                 alt="Un chien brun clair regarde à travers un grillage."
+                 width="640" height="640" loading="lazy">
+          </li>
+        </ul>
+        <div class="carrousel-hector__boutons" hidden>
+          <button type="button" aria-controls="galerie-hector">Précédent</button>
+          <button type="button" aria-controls="galerie-hector">Suivant</button>
+          <p role="status">Photo 1 sur 2</p>
+        </div>
       </section>
+
       <section>
-        <h2>Un autre compagnon ?</h2>
-        <p><a href="animaux.html">Voir tous les animaux</a></p>
+        <h2>Un autre compagnon ?</h2>
+        <article class="carte-animal">
+          <img class="carte-animal__photo" src="medias/accueil-gaia.webp"
+               alt="Gaïa, chienne croisée berger au pelage clair."
+               width="640" height="352" loading="lazy">
+          <div class="carte-animal__texte">
+            <p class="accroche__etiquette">Chienne</p>
+            <h3><a href="gaia.html">Gaïa</a></h3>
+            <p><img src="medias/accueil-info.svg" alt="" width="16" height="16"> Femelle · 4 ans</p>
+            <p><img src="medias/accueil-calendrier.svg" alt="" width="16" height="16"> Au refuge depuis septembre 2026</p>
+          </div>
+        </article>
+        <p><a class="accroche__lien" href="contact.html#titre-formulaire">
+          Demander à rencontrer Hector
+          <img src="medias/accueil-fleche.svg" alt="" width="24" height="24">
+        </a></p>
       </section>
     </div>
   </main>
