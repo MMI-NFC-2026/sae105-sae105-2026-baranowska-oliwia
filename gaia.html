@@ -6,6 +6,7 @@
   <title>Gaïa — Les Grands Prés</title>
   <link rel="stylesheet" href="style.css">
   <script src="src/js/menu-site.js" defer></script>
+  <script src="src/js/photos-fiche.js" defer></script>
 </head>
 <body class="page-interieure page-fiche">
   <header class="entete">
@@ -159,5 +160,20 @@
       <p class="pied__copyright">© 2027 Les Grands Prés — association loi 1901</p>
     </div>
   </footer>
+
+  <dialog class="photo-grande" aria-label="Photo agrandie">
+    <button type="button" class="photo-grande__fermer" autofocus>Fermer</button>
+
+    <figure>
+      <figcaption hidden></figcaption>
+    </figure>
+
+    <div class="photo-grande__commandes">
+      <button type="button" class="photo-grande__precedente">Précédent</button>
+      <button type="button" class="photo-grande__suivante">Suivant</button>
+    </div>
+
+    <p class="photo-grande__statut" role="status"></p>
+  </dialog>
 </body>
 </html>
