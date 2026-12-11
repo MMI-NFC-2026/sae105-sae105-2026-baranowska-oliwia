@@ -1,3 +1,8 @@
+// Page : /animaux.html.
+// Modèle IA : ChatGPT (GPT-6). Prompt résumé : compléter la page Animaux
+// avec les animaux du kit et les filtres par espèce et par âge.
+// Prompt utilisateur : « pour le animaux.html tu peux completer les zone ou ya ecris " a completer" ».
+
 const formulaireFiltres = document.getElementById('formulaire-filtres');
 const filtres = new URLSearchParams(location.search);
 const espece = filtres.get('espece') || '';

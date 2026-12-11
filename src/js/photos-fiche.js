@@ -1,4 +1,10 @@
 // Pages : /index.html, /animaux.html, /gaia.html et /hector.html.
+// Modèle IA : ChatGPT (GPT-6). Prompt résumé : ouvrir les photos en grand,
+// avec la légende si elle existe, Précédent, Suivant et Fermer. Étendre
+// ensuite le clic à toutes les photos d’animaux, y compris les cartes.
+// Demande détaillée : ticket GitHub #3, « Voir les photos des animaux en grand ».
+// Prompts utilisateur : « tu peux ajouter le src js photos fiches stp »
+// et « mais non faut que ca fonctionne sur toutes les images d'animaux ».
 
 const fenetrePhoto = document.querySelector('.photo-grande');
 const figure = fenetrePhoto.querySelector('figure');

@@ -1,3 +1,8 @@
+// Page : /404.html.
+// Modèle IA : ChatGPT (GPT-6). Prompt résumé : compléter la page 404
+// avec une recherche sur les pages du site et un retour vers l’accueil.
+// Prompt utilisateur : « complete la page 404 ».
+
 const formulaire = document.getElementById('recherche-site');
 const champ = document.getElementById('terme-recherche');
 const statut = document.getElementById('statut-recherche');

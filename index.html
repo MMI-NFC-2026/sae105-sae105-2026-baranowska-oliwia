@@ -7,6 +7,10 @@
   <link rel="stylesheet" href="style.css">
   <script src="src/js/menu-site.js" defer></script>
   <script src="src/js/photos-fiche.js" defer></script>
+  <script src="src/js/carrousel.js" defer></script>
+  <!-- Source du contenu et de la mise en page : kit SAÉ 105 Les Grands Prés.
+       Modèle IA : ChatGPT (GPT-6). Prompt résumé :
+       Compléter les textes, les étapes, le témoignage et les photos de l’accueil, puis ajouter le carrousel des cartes. -->
 </head>
 <body>
   <header class="entete">
@@ -67,7 +71,7 @@
       <div class="accueil-interieur">
         <h2 id="titre-animaux">Ils cherchent un foyer</h2>
         <p>Des animaux de tous âges et de tous caractères. Les bénévoles les connaissent bien : demandez-leur conseil.</p>
-        <ul class="cartes-animaux">
+        <ul class="cartes-animaux carrousel" id="carrousel-accueil" data-libelle="Animal" aria-label="Animaux présentés sur l’accueil">
           <li class="carte-animal">
             <img class="carte-animal__photo" src="medias/accueil-gaia.webp"
                  alt="Gaïa, chienne croisée berger." width="640" height="352" loading="lazy">
@@ -99,6 +103,11 @@
             </div>
           </li>
         </ul>
+        <div class="carrousel__boutons" hidden>
+          <button type="button" aria-controls="carrousel-accueil">Précédent</button>
+          <button type="button" aria-controls="carrousel-accueil">Suivant</button>
+          <p role="status">Animal 1 sur 3</p>
+        </div>
         <a class="accroche__lien" href="animaux.html">
           Les 6 animaux à l’adoption
           <img src="medias/accueil-fleche.svg" alt="" width="24" height="24">

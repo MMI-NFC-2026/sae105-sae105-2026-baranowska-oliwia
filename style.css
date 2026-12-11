@@ -1,3 +1,7 @@
+/* Source : charte Figma Les Grands Prés, kit 13, Minimal technique.
+   Modèle IA : ChatGPT (GPT-6). Prompts résumés : écrire le CSS de l’accueil
+   et des autres pages, rapprocher le menu et le pied de page de Figma,
+   styliser la fenêtre photo et intégrer le carrousel des cartes sur l’accueil. */
 :root {
   --surface: #f8fafc;
   --surface-accent: #e0e7ff;
@@ -536,6 +540,7 @@ html:has(.menu-site[open]) {
   block-size: auto;
 }
 
+.carrousel__boutons button,
 .page-interieure .contenu button,
 .page-interieure .contenu a.accroche__lien {
   box-sizing: border-box;
@@ -549,6 +554,7 @@ html:has(.menu-site[open]) {
   font-weight: 700;
 }
 
+.carrousel__boutons button:focus-visible,
 .page-interieure .contenu button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -749,31 +755,36 @@ html:has(.menu-site[open]) {
   object-fit: cover;
 }
 
-.page-fiche .carrousel-hector--actif {
+.carrousel.carrousel--actif {
   display: flex;
   gap: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
 }
 
-.carrousel-hector--actif li {
+.carrousel--actif > li {
+  box-sizing: border-box;
   flex: 0 0 100%;
   min-inline-size: 0;
   scroll-snap-align: start;
 }
 
-.carrousel-hector__boutons:not([hidden]) {
+.carrousel__boutons:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .75rem;
 }
 
-.carrousel-hector__boutons p {
+.animaux-accueil .carrousel__boutons {
+  margin-block-end: 1.25rem;
+}
+
+.carrousel__boutons p {
   margin: 0;
 }
 
-.page-interieure .carrousel-hector__boutons [aria-disabled="true"] {
+.carrousel__boutons [aria-disabled="true"] {
   background: #e2e8f0;
   color: #475569;
 }

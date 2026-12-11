@@ -7,7 +7,10 @@
   <link rel="stylesheet" href="style.css">
   <script src="src/js/menu-site.js" defer></script>
   <script src="src/js/photos-fiche.js" defer></script>
-  <script src="src/js/carrousel-hector.js" defer></script>
+  <script src="src/js/carrousel.js" defer></script>
+  <!-- Source du contenu et de la mise en page : kit SAÉ 105 Les Grands Prés.
+       Modèle IA : ChatGPT (GPT-6). Prompt résumé :
+       Compléter la fiche d’Hector, son bloc de parrainage et le HTML de la fenêtre photo. -->
 </head>
 <body class="page-interieure page-fiche">
   <!-- En-tête et menu : maquette Figma Les Grands Prés, kit 13.
@@ -123,7 +126,7 @@
 
       <section>
         <h2>En images</h2>
-        <ul class="fiche-animal__galerie carrousel-hector" id="galerie-hector" aria-label="Photos de la fiche Hector">
+        <ul class="fiche-animal__galerie carrousel carrousel-hector" id="galerie-hector" data-libelle="Photo" aria-label="Photos de la fiche Hector">
           <li>
             <img src="medias/hector-galerie-1.webp"
                  alt="Un chien clair dort sous une couverture."
@@ -135,7 +138,7 @@
                  width="640" height="640" loading="lazy">
           </li>
         </ul>
-        <div class="carrousel-hector__boutons" hidden>
+        <div class="carrousel__boutons" hidden>
           <button type="button" aria-controls="galerie-hector">Précédent</button>
           <button type="button" aria-controls="galerie-hector">Suivant</button>
           <p role="status">Photo 1 sur 2</p>
